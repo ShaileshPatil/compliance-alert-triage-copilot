@@ -1,13 +1,11 @@
 """
 Lightweight RAG retriever over the synthetic compliance policy corpus.
 
-Maps to JD requirement:
-  - "Ability to integrate cutting-edge AI into [the] workflow. Should be
-     comfortable with RAG (Retrieval-Augmented Generation) search... to
-     help query massive datasets intuitively" (this exact phrasing is
-     from the related GenAI Engineer posting; the Compliance MLE posting's
-     "Prior experience with LLMs and Prompt Engineering" desired
-     qualification maps to this + llm_explainer.py together)
+This module implements the retrieval half of a Retrieval-Augmented
+Generation (RAG) pattern: given a flagged case's active risk indicators,
+it retrieves the most relevant internal policy document so the
+downstream LLM briefing can cite something concrete instead of
+generating unsupported claims.
 
 Uses TF-IDF + cosine similarity rather than a hosted embeddings API so the
 whole project runs fully offline/locally with no external API keys —

@@ -1,9 +1,8 @@
 # Design Notes: Schema, Storage, and Architecture Tradeoffs
 
 This note exists to make the system-design reasoning behind the project
-explicit rather than implicit in the code — mirroring the JD's call for
-"experience in system design and evaluating the pros and cons of database
-choices, schema definition for data storage."
+explicit rather than implicit in the code — covering storage format,
+schema, and the classical-model-vs-LLM architecture decision.
 
 ## Storage format: Parquet (Iceberg-compatible) vs. alternatives
 
@@ -40,7 +39,7 @@ deployment.**
   common and dangerous bug in compliance ML pipelines.
 - **Rolling-window features are computed via Spark window functions
   rather than a separate feature store round-trip** for this demo's
-  scale; at real production scale (the JD's "big data" implies far more
+  scale; at real production scale ("big data" implies far more
   than 40K rows) this would move to a proper feature store (e.g.
   Feast) so training/serving skew is controlled and the same
   rolling-window logic isn't reimplemented in a low-latency serving path.
@@ -55,9 +54,8 @@ for reasons directly relevant to a compliance context:
    this flagged?" and get a deterministic, feature-level answer (SHAP
    values against a fixed model) rather than a non-deterministic
    generation from an LLM.
-2. **Precision/recall control.** The JD explicitly frames the hiring need
-   as "improve the precision/recall of the Compliance models portfolio"
-   — that's a classical-ML tuning problem (threshold selection, feature
+2. **Precision/recall control.** Improving a compliance model portfolio's
+   precision/recall is fundamentally a classical-ML tuning problem (threshold selection, feature
    engineering, class-imbalance handling), not a prompt-engineering
    problem.
 3. **Cost and latency at scale.** Scoring every transaction with an LLM

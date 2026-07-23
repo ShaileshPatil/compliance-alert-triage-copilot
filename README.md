@@ -13,26 +13,30 @@ investigation briefing for a human analyst.
 > project — it does not reproduce or paraphrase any real regulatory
 > guidance and should not be used as compliance guidance.
 
-## Why this project
+## What this is
 
-This was built specifically to demonstrate hands-on fit for a
-Compliance/Model-Engineering role centered on improving precision/recall
-of a large ML model portfolio using distributed big-data tooling, with
-LLM/prompt-engineering experience as a differentiator. The table below
-maps each project component to the actual job description language.
+Financial-crime and compliance teams sit on huge volumes of transaction
+data, and most of it is fine — the hard part is triaging the small
+fraction that isn't, and then explaining *why* a case was flagged in a
+way an analyst (or a regulator) can actually audit. This project is a
+self-contained sketch of that pipeline end to end:
 
-| JD requirement | Where it's addressed |
-|---|---|
-| "Work with large scale structured and unstructured data" | `data/generate_synthetic_data.py` (40K transactions, free-text narratives), `src/features_spark.py` |
-| "Build infra for ML which involves feature engineering and scaling models to work at scale" | `src/features_spark.py` — distributed joins + rolling-window features via PySpark |
-| "Distributed technologies like...Pyspark...HDFS file formats (avro, parquet)" | `src/features_spark.py` reads/writes Parquet; toggle for Iceberg-catalog cluster mode included |
-| "System design and evaluating pros/cons of database choices, schema definition" | See `docs/design_doc.md` — schema and storage-format tradeoffs discussed explicitly |
-| "Develop, productionize, and maintain ML models" | `src/train_baseline.py` — trains, evaluates, and persists a deployable model artifact |
-| "Run ML experiments by constantly tuning features and modeling approaches, documenting findings" | `docs/experiment_log.jsonl` — append-only log of every training run's precision/recall/F1/AUC and what changed |
-| "Extensive experience with ML/DL toolkits (scikit-learn, TensorFlow, PyTorch...)" | scikit-learn `RandomForestClassifier`, `XGBoost`; architecture is toolkit-agnostic (see design doc) |
-| "Prior experience with LLMs and Prompt Engineering" (desired) | `src/llm_explainer.py` — explicit prompt template, SHAP-grounded generation, RAG-augmented context |
-| "Collaborate closely with ML researchers to accelerate usage of cutting-edge models" | Pluggable LLM backend (`--backend template|api`) designed for a real model to be dropped in without touching the calling code |
-| "Perform code reviews and ensure code quality" | `tests/test_pipeline.py` (7 passing tests), type-annotated dataclasses, docstrings throughout |
+- A **distributed PySpark feature-engineering layer** over large-scale
+  synthetic transaction data (rolling transaction velocity, entity risk
+  attributes, structuring/threshold indicators).
+- **Classical, auditable detection models** (XGBoost, Random Forest),
+  tuned through a logged, iterative precision/recall experimentation loop
+  rather than a single one-off training run.
+- A **SHAP + Retrieval-Augmented Generation (RAG) explanation layer**
+  that turns a flagged case's feature attributions and the most relevant
+  internal policy text into a short, human-readable investigation
+  briefing — with an LLM used strictly for that summarization step, never
+  for the underlying detection decision.
+
+The interesting design question this project explores is: *where's the
+right line between a classical model and an LLM in a high-stakes,
+auditable workflow?* The stance taken here — models decide, LLMs explain
+— is deliberate, and `docs/design_doc.md` walks through the reasoning.
 
 ## Architecture
 

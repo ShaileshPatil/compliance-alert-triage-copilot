@@ -1,15 +1,14 @@
 """
 Classical detection model training with experiment tracking.
 
-Maps to JD requirements:
-  - "Extensive experience with Machine Learning and Deep Learning toolkits
-     (Tensorflow, PyTorch, Scikit-Learn, HuggingFace)" -> scikit-learn API,
-     XGBoost, feature importances usable by any of these toolkits
-  - "Run ML experiments by constantly tuning the features and the modeling
-     approaches, documenting findings and results" -> experiment_log.jsonl
-  - "The firm is making a significant investment [to] improve the
-     precision/recall of the Compliance models portfolio" -> this script's
-     entire purpose is a precision/recall-tracked experiment loop
+This script demonstrates a disciplined experiment-tracking workflow:
+  - Uses standard ML/DL-toolkit-compatible APIs (scikit-learn, XGBoost)
+    so feature importances and model artifacts are portable to other
+    frameworks
+  - Logs precision/recall/F1 for every configuration tried, not just the
+    final one, in docs/experiment_log.jsonl
+  - Treats improving precision/recall as an ongoing, documented tuning
+    loop rather than a single training run
 
 Trains XGBoost and Random Forest classifiers on the Spark-engineered
 feature table to flag synthetically "suspicious" transactions, logging

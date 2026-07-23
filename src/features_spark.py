@@ -2,14 +2,13 @@
 PySpark feature engineering pipeline for the Compliance Alert Triage &
 Explanation Copilot.
 
-Maps to JD requirements:
-  - "Work with large scale structured and unstructured data"
-  - "Build infra for machine learning which involves feature engineering
-     and scaling models to work at scale"
-  - "Experience in working with distributed technologies like Scala,
-     Pyspark, Iceberg, HDFS file formats (avro, parquet)"
-  - "Experience in system design and evaluating the pros and cons of
-     database choices, schema definition for data storage"
+This project touches on several distributed-data-engineering fundamentals:
+  - Working with large-scale structured and unstructured data
+  - Feature engineering and scaling models to work at scale
+  - Distributed technologies (PySpark, Parquet, and an Iceberg-catalog
+    toggle for cluster deployment)
+  - System design tradeoffs around database/storage choices and schema
+    definition (see docs/design_doc.md)
 
 This script is written against PySpark's DataFrame API so it runs
 unmodified on a real cluster against Iceberg tables (see the

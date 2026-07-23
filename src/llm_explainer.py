@@ -2,10 +2,10 @@
 Explanation & investigation-briefing layer for the Compliance Alert Triage
 & Explanation Copilot.
 
-Maps to JD requirements:
-  - "Prior experience with LLMs and Prompt Engineering" (desired qualification)
-  - "Collaborate closely with ML researchers, to accelerate the usage of
-     cutting edge models"
+This module is the LLM/prompt-engineering piece of the pipeline: it
+takes a flagged transaction, explains it with SHAP, grounds that
+explanation in retrieved policy context via RAG, and only then has an
+LLM turn all of that into a short, readable investigation briefing.
 
 Design philosophy (same principle used in the author's cloud-capacity
 LangGraph project): the classical, auditable XGBoost model makes the
