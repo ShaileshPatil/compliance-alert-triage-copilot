@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*.parquet
+data/*.joblib
+data/feature_cols.json
+docs/experiment_log.jsonl
+docs/sample_briefings.json
+spark-warehouse/
+metastore_db/
+derby.log

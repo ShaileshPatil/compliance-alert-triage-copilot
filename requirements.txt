@@ -1,0 +1,8 @@
+pandas>=2.0
+pyarrow>=14.0
+pyspark>=3.5
+scikit-learn>=1.3
+xgboost>=2.0
+shap>=0.44
+joblib>=1.3
+pytest>=7.4
